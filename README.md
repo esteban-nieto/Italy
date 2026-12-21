@@ -21,7 +21,7 @@ An interactive one-page site about Italy, built for a class presentation. Visito
 
 - HTML5, CSS3 and vanilla JavaScript, with no frameworks and no build step
 - YouTube IFrame API for music
-- Google Fonts (Playfair Display, Montserrat, Poppins)
+- Self-hosted fonts: Playfair Display and Montserrat (SIL Open Font License)
 - Hosted on GitHub Pages
 
 ## Run it locally

@@ -1,17 +1,48 @@
-/* SCOPRI L'ITALIA — EXACT POSTER DESIGN SYSTEM */
+/* SCOPRI L'ITALIA — brand design system (manual v1.0) */
 
 :root {
-  --italy-green: #008C45;
-  --italy-white: #FAF7F2;
-  --italy-red: #CD212A;
-  --gold: #D4AF37;
-  --dark-navy: #0B1F2A;
-  --ink: #1C2833;
-  --terracotta: #C46A3F;
-  --cream-paper: #FAF6F0;
-  --card-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
-  --hover-shadow: 0 14px 32px rgba(0, 0, 0, 0.2);
-  --radius-card: 16px;
+  /* Brand palette: 60% neutrals, 30% Mediterranean blue, 10% terracotta */
+  --mediterraneo: #14365A;
+  --mediterraneo-2: #1E4670;
+  --mediterraneo-line: #2F5986;
+  --mediterraneo-soft: #D0DCEA;
+  --terracota: #B83D0F;
+  --oliva: #5E6B26;
+  --oro: #E9B872;
+  --marmol: #FBF7F0;
+  --blanco: #FFFFFF;
+  --borde: #EADFCC;
+  --piedra: #655D52;
+  --arena: #F3ECDF;
+
+  /* Section colors (each one keeps its shape: ● ▲ ■) */
+  --sec-landmarks: #B83D0F;
+  --sec-landmarks-bg: #F6E8E2;
+  --sec-food: #8A5A00;
+  --sec-food-bg: #F1EBE0;
+  --sec-culture: #5E6B26;
+  --sec-culture-bg: #ECEDE5;
+  --sec-map-bg: #E3ECF5;
+  --funfact-bg: #FBEFD9;
+  --funfact-ink: #6E4A00;
+
+  --font-title: 'Playfair Display', Georgia, serif;
+  --font-body: 'Montserrat', system-ui, sans-serif;
+
+  /* Legacy names kept so older rules still resolve to brand colors */
+  --italy-green: var(--oliva);
+  --italy-white: var(--marmol);
+  --italy-red: var(--terracota);
+  --gold: var(--oro);
+  --dark-navy: var(--mediterraneo);
+  --ink: var(--mediterraneo);
+  --terracotta: var(--terracota);
+  --cream-paper: var(--marmol);
+
+  --card-shadow: 0 2px 0 var(--borde), 0 8px 20px rgba(20, 54, 90, 0.08);
+  --hover-shadow: 0 2px 0 var(--borde), 0 14px 28px rgba(20, 54, 90, 0.16);
+  --radius-card: 4px;
+  --radius-control: 4px;
   --radius-pill: 999px;
 }
 
@@ -31,8 +62,9 @@ html, body, html *, body * {
 }
 
 body {
-  font-family: 'Poppins', 'Montserrat', system-ui, sans-serif;
-  background-color: var(--cream-paper);
+  font-family: var(--font-body);
+  font-size: 16px;
+  background-color: var(--marmol);
 
   color: var(--ink);
   line-height: 1.5;
@@ -47,10 +79,7 @@ body::before {
   inset: 0;
   width: 100vw;
   height: 100vh;
-  background-image: url('../assets/images/Fondo actualizado.jpg');
-  background-size: cover;
-  background-position: center top;
-  background-repeat: no-repeat;
+  background: var(--marmol);
   z-index: -10;
   pointer-events: none;
   transform: translateZ(0);
@@ -58,7 +87,14 @@ body::before {
 }
 
 h1, h2, h3 {
-  font-family: 'Playfair Display', 'Montserrat', serif;
+  font-family: var(--font-title);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--terracota);
+  outline-offset: 2px;
 }
 
 img {
@@ -77,9 +113,10 @@ button {
   position: absolute;
   left: -999px;
   top: 0;
-  background: #000;
-  color: #fff;
-  padding: 0.5rem 1rem;
+  background: var(--mediterraneo);
+  color: var(--blanco);
+  font-weight: 600;
+  padding: 0.75rem 1rem;
   z-index: 200;
 }
 .skip-link:focus {
@@ -100,8 +137,19 @@ button {
   width: 100%;
   border-radius: 0;
   overflow: hidden;
-  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.25);
-  background: #2C1810;
+  box-shadow: none;
+  background: var(--mediterraneo);
+  border-bottom: 6px solid var(--terracota);
+}
+
+/* Blue wash so the title keeps AA contrast over the photo */
+.hero-frame-wrapper::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, rgba(20, 54, 90, 0.15) 0%, rgba(20, 54, 90, 0.05) 40%, rgba(20, 54, 90, 0.78) 100%);
+  z-index: 5;
+  pointer-events: none;
 }
 
 .colosseum-panoramic-img {
@@ -110,6 +158,12 @@ button {
   object-fit: cover;
   object-position: center 20%;
   display: block;
+}
+
+/* Flag-colored decorations stay in the markup but the brand does not use the flag as a palette */
+.marco-superior-overlay,
+.flag-pole-img {
+  display: none;
 }
 
 .marco-superior-overlay {
@@ -141,9 +195,12 @@ button {
   max-width: 340px;
   color: #FFFFFF;
   font-style: italic;
-  font-size: clamp(0.95rem, 1.5vw, 1.25rem);
-  line-height: 1.35;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95), 0 0 14px rgba(0, 0, 0, 0.95);
+  font-size: clamp(0.95rem, 1.5vw, 1.2rem);
+  line-height: 1.4;
+  background: rgba(20, 54, 90, 0.82);
+  border-left: 4px solid var(--oro);
+  border-radius: var(--radius-control);
+  padding: 0.6rem 0.9rem;
   z-index: 20;
 }
 
@@ -156,52 +213,54 @@ button {
   text-align: right;
   z-index: 20;
   max-width: 620px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.brand-symbol {
+  width: clamp(48px, 6vw, 80px);
+  height: clamp(48px, 6vw, 80px);
+  flex-shrink: 0;
+  margin-bottom: 0.9rem;
 }
 
 .hero-3d-title {
   font-size: clamp(3rem, 7vw, 6rem);
-  font-weight: 900;
-  line-height: 0.95;
-  letter-spacing: -1px;
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: 0;
   margin-bottom: 0.4rem;
   white-space: nowrap;
 }
 
 .title-scopri {
   color: #FFFFFF;
-  text-shadow: 
-    4px 4px 0 var(--italy-green),
-    -2px -2px 0 var(--italy-green),
-    2px -2px 0 var(--italy-green),
-    -2px 2px 0 var(--italy-green),
-    0 8px 24px rgba(0,0,0,0.6);
+  text-shadow: 0 4px 18px rgba(20, 54, 90, 0.7);
   margin-right: 0.15em;
 }
 
 .title-litalia {
-  color: #FFFFFF;
-  text-shadow: 
-    4px 4px 0 var(--italy-red),
-    -2px -2px 0 var(--italy-green),
-    2px -2px 0 var(--italy-green),
-    -2px 2px 0 var(--italy-green),
-    0 8px 24px rgba(0,0,0,0.6);
+  color: var(--oro);
+  text-shadow: 0 4px 18px rgba(20, 54, 90, 0.7);
 }
 
 .hero-poster-subtitle {
-  font-size: clamp(1.1rem, 2.4vw, 1.85rem);
-  font-weight: 800;
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  font-weight: 600;
   color: #FFFFFF;
-  text-shadow: 0 3px 10px rgba(0, 0, 0, 0.9), 0 0 14px rgba(0,0,0,0.85);
-  letter-spacing: 0.03em;
+  text-shadow: 0 2px 10px rgba(20, 54, 90, 0.9);
+  letter-spacing: 0.02em;
   margin-top: 0.5rem;
 }
 
 .hero-poster-tagline {
-  font-size: clamp(1rem, 1.8vw, 1.45rem);
-  font-weight: 700;
-  color: #FAF7F2;
-  text-shadow: 0 3px 10px rgba(0, 0, 0, 0.9), 0 0 14px rgba(0,0,0,0.85);
+  font-family: var(--font-title);
+  font-style: normal;
+  font-size: clamp(1rem, 1.8vw, 1.4rem);
+  font-weight: 600;
+  color: var(--oro);
+  text-shadow: 0 2px 10px rgba(20, 54, 90, 0.9);
   margin-top: 0.2rem;
 }
 
@@ -219,6 +278,26 @@ button {
   position: relative;
 }
 
+/* Section tags: color + shape so a section reads without relying on color */
+.section-landmarks::before,
+.section-explore-center::before,
+.section-gastronomy::before,
+.section-culture::before,
+.section-landscapes::before {
+  display: table;
+  border-radius: var(--radius-pill);
+  padding: 6px 12px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+}
+.section-landmarks::before { content: '● Landmarks'; color: var(--sec-landmarks); background: var(--sec-landmarks-bg); margin-inline: auto; }
+.section-explore-center::before { content: 'Map'; color: var(--mediterraneo); background: var(--sec-map-bg); margin-inline: auto; }
+.section-gastronomy::before { content: '▲ Food'; color: var(--sec-food); background: var(--sec-food-bg); }
+.section-culture::before { content: '■ Culture'; color: var(--sec-culture); background: var(--sec-culture-bg); }
+.section-landscapes::before { content: 'Landscapes'; color: var(--mediterraneo); background: var(--sec-map-bg); }
+
 /* Section Title Wrappers */
 .section-title-wrap {
   display: flex;
@@ -230,24 +309,23 @@ button {
 
 .title-green-poster {
   font-size: clamp(2rem, 4vw, 3rem);
-  font-weight: 900;
-  color: var(--italy-green);
+  font-weight: 700;
+  color: var(--mediterraneo);
   text-align: center;
-  letter-spacing: 1px;
+  letter-spacing: 0.02em;
 }
 
 .sparkles {
-  color: var(--italy-red);
-  font-size: 1.4rem;
+  color: var(--sec-landmarks);
+  font-size: 1.1rem;
 }
 
 .flag-stripe-underline {
-  height: 5px;
-  width: 240px;
-  margin: 0.2rem auto 1.8rem;
+  height: 4px;
+  width: 120px;
+  margin: 0.4rem auto 1.8rem;
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--italy-green) 0% 33%, #FFFFFF 33% 66%, var(--italy-red) 66% 100%);
-  box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+  background: var(--sec-landmarks);
 }
 
 /* Card Grids */
@@ -273,20 +351,25 @@ button {
   position: relative;
   border-radius: var(--radius-card);
   overflow: hidden;
-  background: #FFF;
+  background: var(--blanco);
   box-shadow: var(--card-shadow);
   transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease;
   display: flex;
   flex-direction: column;
-  border: 3px solid #FFF;
+  border: 1px solid var(--borde);
   transform: translateZ(0);
   will-change: transform;
 }
 
 .card-poster:hover, .card-poster:focus-visible {
-  transform: translateY(-6px) scale(1.02) translateZ(0);
+  transform: translateY(-4px) translateZ(0);
   box-shadow: var(--hover-shadow);
-  outline: none;
+  border-color: var(--terracota);
+}
+
+.card-poster:focus-visible {
+  outline: 3px solid var(--terracota);
+  outline-offset: 2px;
 }
 
 .card-img-wrap {
@@ -314,21 +397,21 @@ button {
   bottom: 10px;
   left: 50%;
   transform: translateX(-50%);
-  background: #FFFFFF;
+  background: var(--blanco);
   border-radius: var(--radius-pill);
-  padding: 0.35rem 0.9rem;
+  padding: 6px 12px;
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 4px 12px rgba(20, 54, 90, 0.2);
   white-space: nowrap;
   max-width: 90%;
 }
 
 .card-pill-badge span {
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mediterraneo);
   overflow: hidden;
   text-overflow: ellipsis;
 }
@@ -361,9 +444,9 @@ button {
 
 .title-red-explore {
   font-size: clamp(2.2rem, 4.5vw, 3.2rem);
-  font-weight: 900;
-  color: var(--italy-red);
-  letter-spacing: 2px;
+  font-weight: 700;
+  color: var(--mediterraneo);
+  letter-spacing: 0.02em;
   text-align: center;
 }
 
@@ -371,7 +454,7 @@ button {
   display: inline-block;
   width: 40px;
   height: 20px;
-  border-top: 3px solid var(--italy-green);
+  border-top: 3px solid var(--oro);
   border-radius: 50%;
 }
 
@@ -388,9 +471,10 @@ button {
 }
 
 .croquis-map {
-  border-radius: 16px;
-  border: 3px solid #FFFFFF;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  border-radius: 8px;
+  border: 1px solid var(--borde);
+  background: var(--blanco);
+  box-shadow: 0 2px 0 var(--borde), 0 10px 30px rgba(20, 54, 90, 0.12);
   object-fit: contain;
 }
 
@@ -400,25 +484,25 @@ button {
   left: var(--x);
   top: var(--y);
   transform: translate(-50%, -100%);
-  background: #FFFFFF;
-  border: 2px solid var(--italy-red);
+  background: var(--blanco);
+  border: 2px solid var(--mediterraneo);
   border-radius: var(--radius-pill);
   padding: 0.25rem 0.65rem;
   display: flex;
   align-items: center;
   gap: 0.35rem;
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--ink);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mediterraneo);
+  box-shadow: 0 4px 14px rgba(20, 54, 90, 0.2);
   transition: transform 0.2s ease, background 0.2s ease;
   z-index: 10;
 }
 
 .map-pin-badge:hover {
   transform: translate(-50%, -105%) scale(1.1);
-  background: #FFF7F7;
-  border-color: var(--italy-green);
+  background: var(--sec-map-bg);
+  border-color: var(--terracota);
 }
 
 .pin-mini-icon {
@@ -493,16 +577,17 @@ button {
   align-items: center;
   gap: 0.6rem;
   font-size: clamp(1.8rem, 3vw, 2.5rem);
-  font-weight: 900;
+  font-weight: 700;
+  letter-spacing: 0.02em;
   margin-bottom: 1.2rem;
 }
 
 .title-green {
-  color: var(--italy-green);
+  color: var(--sec-food);
 }
 
 .title-red {
-  color: var(--italy-red);
+  color: var(--sec-culture);
 }
 
 .title-svg {
@@ -523,14 +608,14 @@ button {
 
 .teal-badge-title {
   display: inline-block;
-  background: #0D5C34;
-  color: #FFFFFF;
+  background: var(--mediterraneo);
+  color: var(--oro);
   font-size: 1.2rem;
-  font-weight: 800;
-  padding: 0.45rem 1.6rem;
-  border-radius: var(--radius-pill);
-  letter-spacing: 1px;
-  box-shadow: 0 4px 12px rgba(13, 92, 52, 0.3);
+  font-weight: 700;
+  padding: 0.5rem 1.6rem;
+  border-radius: var(--radius-control);
+  letter-spacing: 0.04em;
+  box-shadow: none;
 }
 
 .landscapes-grid .card-img-wrap {
@@ -548,23 +633,36 @@ button {
 /* ==================== FOOTER BANNER ==================== */
 .footer-banner {
   position: relative;
-  background: linear-gradient(135deg, #0B1F2A 0%, #152C39 100%);
+  background: var(--mediterraneo);
   color: #FFFFFF;
-  padding: 0.9rem 1.2rem;
+  padding: 1.6rem 1.2rem 1.4rem;
   text-align: center;
   margin-top: 1.5rem;
   overflow: hidden;
-  border-top: 3px solid var(--italy-red);
+  border-top: 6px solid var(--terracota);
 }
 
-.footer-banner::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 4px;
-  background: linear-gradient(90deg, var(--italy-green) 0% 33%, #FFFFFF 33% 66%, var(--italy-red) 66% 100%);
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 0.6rem;
+  font-family: var(--font-title);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+  color: #FFFFFF;
+}
+
+.brand-lockup .brand-symbol {
+  width: 32px;
+  height: 32px;
+  margin: 0;
+}
+
+.brand-lockup em {
+  font-style: normal;
+  color: var(--oro);
 }
 
 .mosaic-border-img {
@@ -580,13 +678,13 @@ button {
 
 .footer-banner-content h2 {
   font-size: clamp(1.2rem, 2.2vw, 1.75rem);
-  font-weight: 800;
+  font-weight: 600;
   color: #FFFFFF;
   margin-bottom: 0.1rem;
 }
 
 .footer-subtext {
-  color: var(--gold);
+  color: var(--oro);
   font-weight: 600;
   font-size: 0.88rem;
   margin-bottom: 0;
@@ -661,7 +759,7 @@ button {
   width: 100%;
   height: 290px;
   object-fit: cover;
-  border-radius: 20px 20px 0 0;
+  border-radius: 0;
   display: block;
 }
 
@@ -671,8 +769,8 @@ button {
 
 .modal-body h3 {
   font-size: 1.8rem;
-  color: var(--italy-green);
-  font-weight: 800;
+  color: var(--mediterraneo);
+  font-weight: 700;
 }
 
 .modal-loc {
@@ -680,7 +778,7 @@ button {
   align-items: center;
   gap: 0.4rem;
   color: var(--terracotta);
-  font-weight: 700;
+  font-weight: 600;
   margin: 0.3rem 0 1rem;
 }
 
@@ -696,9 +794,9 @@ button {
 }
 
 .funfact {
-  background: #FFF7E6;
-  border-left: 5px solid var(--gold);
-  border-radius: 0 12px 12px 0;
+  background: var(--funfact-bg);
+  border-left: 4px solid var(--oro);
+  border-radius: var(--radius-control);
   padding: 0.9rem 1rem;
   margin-top: 1rem;
   display: grid;
@@ -735,9 +833,9 @@ button {
   height: 80px;
   border-radius: 50%;
   object-fit: cover;
-  border: 4px solid #FFF;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
-  background: var(--gold);
+  border: 4px solid var(--oro);
+  box-shadow: 0 8px 24px rgba(20, 54, 90, 0.25);
+  background: var(--oro);
 }
 
 .chat-badge {
@@ -747,7 +845,7 @@ button {
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  background: var(--italy-red);
+  background: var(--terracota);
   border: 2px solid #FFF;
 }
 
@@ -756,10 +854,11 @@ button {
   right: 90px;
   top: 50%;
   transform: translateY(-50%);
-  background: #111;
+  background: var(--mediterraneo);
   color: #FFF;
-  font-size: 0.78rem;
-  padding: 0.4rem 0.8rem;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 12px;
   border-radius: var(--radius-pill);
   white-space: nowrap;
   opacity: 0;
@@ -774,9 +873,10 @@ button {
 .chat-window {
   width: min(340px, calc(100vw - 48px));
   height: 480px;
-  background: #FFF;
-  border-radius: 18px;
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.3);
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  box-shadow: 0 12px 36px rgba(20, 54, 90, 0.25);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -787,9 +887,16 @@ button {
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  background: var(--italy-green);
+  background: var(--mediterraneo);
   color: #FFF;
   padding: 0.75rem 0.9rem;
+  border-bottom: 6px solid var(--terracota);
+}
+
+.chat-header strong {
+  font-family: var(--font-title);
+  font-size: 1.15rem;
+  font-weight: 700;
 }
 
 .chat-header img {
@@ -797,7 +904,8 @@ button {
   height: 44px;
   border-radius: 50%;
   object-fit: cover;
-  background: #FFF;
+  background: var(--oro);
+  border: 2px solid var(--oro);
 }
 
 .chat-header div {
@@ -807,8 +915,8 @@ button {
 }
 
 .chat-header small {
-  opacity: 0.85;
-  font-size: 0.72rem;
+  color: var(--mediterraneo-soft);
+  font-size: 13px;
 }
 
 .chat-header button {
@@ -825,19 +933,21 @@ button {
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
-  background: var(--italy-white);
+  background: var(--marmol);
 }
 
 .bubble {
   max-width: 82%;
   padding: 0.6rem 0.85rem;
   border-radius: 14px;
-  font-size: 0.85rem;
+  font-size: 14px;
+  line-height: 1.45;
 }
 
 .bubble.bot {
-  background: #FFF;
-  border: 1px solid #EAEAEA;
+  background: var(--blanco);
+  color: var(--mediterraneo);
+  border: 1px solid var(--borde);
   align-self: flex-start;
   border-bottom-left-radius: 4px;
   display: flex;
@@ -852,7 +962,7 @@ button {
 }
 
 .bubble.user {
-  background: var(--terracotta);
+  background: var(--mediterraneo);
   color: #FFF;
   align-self: flex-end;
   border-bottom-right-radius: 4px;
@@ -863,49 +973,58 @@ button {
   gap: 0.4rem;
   flex-wrap: wrap;
   padding: 0.5rem 0.8rem;
-  background: #FFF;
-  border-top: 1px solid #EEE;
+  background: var(--blanco);
+  border-top: 1px solid var(--borde);
 }
 
 .quick-replies button {
-  border: 1px solid var(--terracotta);
-  background: #FFF;
-  color: var(--terracotta);
+  border: 0;
+  background: var(--arena);
+  color: var(--mediterraneo);
   border-radius: var(--radius-pill);
-  font-size: 0.72rem;
-  padding: 0.3rem 0.7rem;
+  font-size: 13px;
+  padding: 6px 12px;
   font-weight: 600;
 }
 
 .quick-replies button:hover {
-  background: var(--terracotta);
-  color: #FFF;
+  background: var(--sec-map-bg);
 }
 
 .chat-input {
   display: flex;
   gap: 0.5rem;
   padding: 0.6rem;
-  background: #FFF;
-  border-top: 1px solid #EEE;
+  background: var(--blanco);
+  border-top: 1px solid var(--borde);
 }
 
 .chat-input input {
   flex: 1;
-  border: 1px solid #DDD;
-  border-radius: var(--radius-pill);
-  padding: 0.55rem 0.9rem;
+  min-width: 0;
+  height: 48px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radius-control);
+  padding: 0 14px;
   font: inherit;
-  font-size: 0.85rem;
+  font-size: 16px;
+  color: var(--mediterraneo);
+}
+
+.chat-input input:focus {
+  outline: none;
+  border: 2px solid var(--mediterraneo);
+  padding: 0 13px;
 }
 
 .chat-input button {
   border: 0;
-  background: var(--italy-green);
+  background: var(--terracota);
   color: #FFF;
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-control);
+  font-size: 1.1rem;
 }
 
 /* ==================== RESPONSIVE BREAKPOINTS ==================== */
@@ -961,6 +1080,18 @@ button {
     right: 12px;
     bottom: 12px;
   }
+  .colosseum-panoramic-img {
+    height: 440px;
+  }
+  .hero-frame-wrapper::after {
+    background: linear-gradient(180deg, rgba(20, 54, 90, 0.2) 0%, rgba(20, 54, 90, 0.72) 55%, rgba(20, 54, 90, 0.45) 100%);
+  }
+  .hero-text-overlay-right {
+    top: 42%;
+  }
+  .mosaic-border-img {
+    display: none;
+  }
 }
 
 /* ========== MUSIC TOAST NOTIFICATION ========== */
@@ -969,14 +1100,14 @@ button {
   bottom: 32px;
   left: 50%;
   transform: translateX(-50%) translateY(20px);
-  background: linear-gradient(135deg, #1a1a2e 0%, #0B1F2A 100%);
-  color: #FAF7F2;
-  font-family: 'Poppins', sans-serif;
+  background: var(--mediterraneo);
+  color: var(--marmol);
+  font-family: var(--font-body);
   font-size: 0.85rem;
   font-weight: 600;
   padding: 12px 24px;
   border-radius: 999px;
-  border: 1px solid rgba(212, 175, 55, 0.4);
+  border: 1px solid rgba(233, 184, 114, 0.5);
   box-shadow: 0 8px 32px rgba(0,0,0,0.4);
   white-space: nowrap;
   z-index: 99999;
@@ -989,7 +1120,7 @@ button {
   display: inline-block;
   width: 6px;
   height: 6px;
-  background: var(--italy-green);
+  background: var(--oro);
   border-radius: 50%;
   margin-right: 8px;
   vertical-align: middle;
@@ -1014,7 +1145,7 @@ button {
   inset: 0;
   width: 100vw;
   height: 100vh;
-  background-color: rgba(11, 31, 42, 0.82);
+  background-color: rgba(20, 54, 90, 0.82);
   backdrop-filter: blur(5px);
   -webkit-backdrop-filter: blur(5px);
   display: flex;
@@ -1032,14 +1163,15 @@ button {
 
 .modal {
   position: relative;
-  background: var(--cream-paper, #FAF6F0);
-  border-radius: 20px;
+  background: var(--blanco);
+  border-radius: 8px;
   max-width: 620px;
   width: 100%;
   max-height: 90vh;
   overflow-y: auto;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-  border: 2px solid var(--gold, #D4AF37);
+  box-shadow: 0 2px 0 var(--borde), 0 20px 50px rgba(20, 54, 90, 0.4);
+  border: 1px solid var(--borde);
+  border-top: 6px solid var(--terracota);
   display: flex;
   flex-direction: column;
   animation: modalPop 0.3s ease-out;
@@ -1064,9 +1196,9 @@ button {
   right: 18px;
   width: 38px;
   height: 38px;
-  background: rgba(11, 31, 42, 0.75);
+  background: rgba(20, 54, 90, 0.85);
   color: #ffffff;
-  border-radius: 50%;
+  border-radius: var(--radius-control);
   font-size: 26px;
   line-height: 36px;
   text-align: center;
@@ -1077,8 +1209,7 @@ button {
 }
 
 .modal-close:hover {
-  background: var(--italy-red, #CD212A);
-  transform: scale(1.1);
+  background: var(--terracota);
 }
 
 .modal img#modalImg {
@@ -1089,14 +1220,16 @@ button {
 
 .modal-body {
   padding: 1.5rem 2rem 2rem 2rem;
-  color: var(--ink, #1C2833);
+  color: var(--mediterraneo);
 }
 
 .modal-body h3 {
-  font-size: 1.8rem;
-  color: var(--dark-navy, #0B1F2A);
+  font-size: 2rem;
+  line-height: 1.2;
+  font-weight: 700;
+  color: var(--mediterraneo);
   margin-bottom: 0.3rem;
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-title);
 }
 
 .modal-loc {
@@ -1104,7 +1237,10 @@ button {
   align-items: center;
   gap: 6px;
   font-weight: 600;
-  color: var(--terracotta, #C46A3F);
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--terracota);
   margin-bottom: 1rem;
 }
 
@@ -1115,22 +1251,27 @@ button {
 
 .modal-body p {
   font-size: 1rem;
-  line-height: 1.6;
+  line-height: 1.5;
   margin-bottom: 1rem;
-  color: #2C3E50;
+  color: var(--mediterraneo);
 }
 
 .funfact {
-  background: rgba(212, 175, 55, 0.15);
-  border-left: 4px solid var(--gold, #D4AF37);
+  background: var(--funfact-bg);
+  border-left: 4px solid var(--oro);
   padding: 0.9rem 1.2rem;
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   margin-top: 1rem;
-  font-size: 0.95rem;
+  font-size: 15px;
+  color: var(--mediterraneo);
 }
 
 .funfact strong {
-  color: var(--dark-navy, #0B1F2A);
+  color: var(--funfact-ink);
   display: block;
-  margin-bottom: 2px;
+  margin-bottom: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }

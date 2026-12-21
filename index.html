@@ -5,11 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Scopri l'Italia — Discover Italy</title>
   <meta name="description" content="Adventure, Culture, Food, Nature — Your Ultimate Italian Journey. Landscapes, art, history and flavors that will make you fall in love.">
-  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon-italy.svg">
-  <link rel="shortcut icon" href="assets/icons/favicon-italy.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400;1,700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#14365A">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon-scopri.svg">
+  <link rel="shortcut icon" href="assets/icons/favicon-scopri.svg">
+  <link rel="preload" href="assets/fonts/playfair-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/montserrat-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -42,6 +43,7 @@
 
       <!-- Layer 5: Title & Subtitles Overlay on Top Right Sky -->
       <div class="hero-text-overlay-right">
+        <svg class="brand-symbol" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#E9B872"/><path d="M13 52V31a19 19 0 0 1 38 0v21h-9V31a10 10 0 0 0-20 0v21z" fill="#14365A"/><circle cx="32" cy="40" r="5.5" fill="#B83D0F"/></svg>
         <h1 class="hero-3d-title">
           <span class="title-scopri">Scopri</span>
           <span class="title-litalia">l'Italia</span>
@@ -70,7 +72,7 @@
             <img src="assets/images/Rome Colosseum unsplash.jpg" alt="The Colosseum in Rome at golden hour" loading="lazy">
           </div>
           <div class="card-pill-badge">
-            <img src="assets/icons/pin-red.svg" class="pin-icon" alt="" aria-hidden="true">
+            <img src="assets/icons/pin-terracota.svg" class="pin-icon" alt="" aria-hidden="true">
             <span>Rome &bull; The Colosseum</span>
           </div>
         </button>
@@ -80,7 +82,7 @@
             <img src="assets/images/Florence -Cathedral (Duomo)-unsplash.jpg" alt="Florence Cathedral dome rising over the old town" loading="lazy">
           </div>
           <div class="card-pill-badge">
-            <img src="assets/icons/pin-red.svg" class="pin-icon" alt="" aria-hidden="true">
+            <img src="assets/icons/pin-terracota.svg" class="pin-icon" alt="" aria-hidden="true">
             <span>Florence &bull; Cathedral of Santa Maria del Fiore</span>
           </div>
         </button>
@@ -90,7 +92,7 @@
             <img src="assets/images/Venice  Canals & Gondolas-unsplash.jpg" alt="Gondolas on Venice Grand Canal" loading="lazy">
           </div>
           <div class="card-pill-badge">
-            <img src="assets/icons/pin-red.svg" class="pin-icon" alt="" aria-hidden="true">
+            <img src="assets/icons/pin-terracota.svg" class="pin-icon" alt="" aria-hidden="true">
             <span>Venice &bull; Canals &amp; Gondolas</span>
           </div>
         </button>
@@ -100,7 +102,7 @@
             <img src="assets/images/venice-modal.jpg" alt="Gondola gliding through Venice canal" loading="lazy">
           </div>
           <div class="card-pill-badge">
-            <img src="assets/icons/pin-red.svg" class="pin-icon" alt="" aria-hidden="true">
+            <img src="assets/icons/pin-terracota.svg" class="pin-icon" alt="" aria-hidden="true">
             <span>Venice &bull; Canals &amp; Gondolas</span>
           </div>
         </button>
@@ -117,7 +119,7 @@
               <img src="assets/images/Amalfi Coast.jpg" alt="Colorful houses of Positano on Amalfi Coast cliffs" loading="lazy">
             </div>
             <div class="card-pill-badge">
-              <img src="assets/icons/pin-red.svg" class="pin-icon" alt="" aria-hidden="true">
+              <img src="assets/icons/pin-terracota.svg" class="pin-icon" alt="" aria-hidden="true">
               <span>Amalfi Coast &bull; Coastal Villages</span>
             </div>
           </button>
@@ -136,32 +138,32 @@
 
             <!-- Interactive Map Pins -->
             <button class="map-pin-badge pin-venice" style="--x:64%;--y:20%" data-modal-id="region-venice" data-region="region-venice" aria-label="Explore Venice region">
-              <img src="assets/icons/pin-red.svg" class="pin-mini-icon" alt="" aria-hidden="true">
+              <img src="assets/icons/pin-terracota.svg" class="pin-mini-icon" alt="" aria-hidden="true">
               <span>Venice</span>
             </button>
 
             <button class="map-pin-badge pin-florence" style="--x:52%;--y:34%" data-modal-id="region-florence" data-region="region-florence" aria-label="Explore Florence region">
-              <img src="assets/icons/pin-red.svg" class="pin-mini-icon" alt="" aria-hidden="true">
+              <img src="assets/icons/pin-terracota.svg" class="pin-mini-icon" alt="" aria-hidden="true">
               <span>Florence</span>
             </button>
 
             <button class="map-pin-badge pin-rome" style="--x:55%;--y:50%" data-modal-id="region-rome" data-region="region-rome" aria-label="Explore Rome region">
-              <img src="assets/icons/pin-red.svg" class="pin-mini-icon" alt="" aria-hidden="true">
+              <img src="assets/icons/pin-terracota.svg" class="pin-mini-icon" alt="" aria-hidden="true">
               <span>Rome</span>
             </button>
 
             <button class="map-pin-badge pin-naples" style="--x:66%;--y:62%" data-modal-id="region-naples" data-region="region-naples" aria-label="Explore Naples region">
-              <img src="assets/icons/pin-red.svg" class="pin-mini-icon" alt="" aria-hidden="true">
+              <img src="assets/icons/pin-terracota.svg" class="pin-mini-icon" alt="" aria-hidden="true">
               <span>Naples</span>
             </button>
 
             <button class="map-pin-badge pin-sardinia" style="--x:30%;--y:62%" data-modal-id="region-sardinia" data-region="region-sardinia" aria-label="Explore Sardinia region">
-              <img src="assets/icons/pin-red.svg" class="pin-mini-icon" alt="" aria-hidden="true">
+              <img src="assets/icons/pin-terracota.svg" class="pin-mini-icon" alt="" aria-hidden="true">
               <span>Sardinia</span>
             </button>
 
             <button class="map-pin-badge pin-sicily" style="--x:60%;--y:84%" data-modal-id="region-sicily" data-region="region-sicily" aria-label="Explore Sicily region">
-              <img src="assets/icons/pin-red.svg" class="pin-mini-icon" alt="" aria-hidden="true">
+              <img src="assets/icons/pin-terracota.svg" class="pin-mini-icon" alt="" aria-hidden="true">
               <span>Sicily</span>
             </button>
 
@@ -179,7 +181,7 @@
               <img src="assets/images/Leaning Tower of Pisa.jpg" alt="The iconic Leaning Tower of Pisa in Tuscany" loading="lazy">
             </div>
             <div class="card-pill-badge">
-              <img src="assets/icons/pin-red.svg" class="pin-icon" alt="" aria-hidden="true">
+              <img src="assets/icons/pin-terracota.svg" class="pin-icon" alt="" aria-hidden="true">
               <span>Pisa &bull; Leaning Tower</span>
             </div>
           </button>
@@ -315,6 +317,10 @@
     <img class="mosaic-border-img" src="assets/images/mosaico_border.svg" alt="" aria-hidden="true">
 
     <div class="footer-banner-content">
+      <p class="brand-lockup" aria-label="Scopri l'Italia">
+        <svg class="brand-symbol" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#E9B872"/><path d="M13 52V31a19 19 0 0 1 38 0v21h-9V31a10 10 0 0 0-20 0v21z" fill="#14365A"/><circle cx="32" cy="40" r="5.5" fill="#B83D0F"/></svg>
+        <span>Scopri <em>l'Italia</em></span>
+      </p>
       <h2>Plan your dream journey today</h2>
       <p class="footer-subtext">Discover Italy's magic</p>
     </div>
@@ -329,7 +335,7 @@
       <div class="modal-body">
         <h3 id="modalTitle"></h3>
         <p class="modal-loc">
-          <img src="assets/icons/pin-red.svg" alt="" aria-hidden="true">
+          <img src="assets/icons/pin-terracota.svg" alt="" aria-hidden="true">
           <span id="modalLoc"></span>
         </p>
         <p id="modalP1"></p>
