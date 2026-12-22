@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 76" width="150" height="76">
+<g fill="none" stroke="#FBF7F0" stroke-width="1.6" opacity=".75">
+<circle cx="38" cy="38" r="33"/><circle cx="38" cy="38" r="23"/>
+<path d="M76 22c8-5 16 5 24 0s16 5 24 0 16 5 24 0M76 34c8-5 16 5 24 0s16 5 24 0 16 5 24 0M76 46c8-5 16 5 24 0s16 5 24 0 16 5 24 0M76 58c8-5 16 5 24 0s16 5 24 0 16 5 24 0"/></g>
+<defs><path id="arco" d="M38 38m-28 0a28 28 0 1 1 56 0a28 28 0 1 1 -56 0"/></defs>
+<text font-family="Georgia, serif" font-size="8.5" letter-spacing="1.6" fill="#FBF7F0" opacity=".8"><textPath href="#arco">SCOPRI · L'ITALIA · VIAGGIO ·</textPath></text>
+<text x="38" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="9" fill="#FBF7F0" opacity=".8">ROMA</text>
+<text x="38" y="47" text-anchor="middle" font-family="Georgia, serif" font-size="7" fill="#FBF7F0" opacity=".8">2026</text>
+</svg>

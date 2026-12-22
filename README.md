@@ -37,6 +37,7 @@ npx serve .        # or open index.html in your browser
 ```
 index.html          # single page with all sections
 css/styles.css      # layout, theme and animations
+css/postales.css    # postcard look: stamps, postmarks and travel-journal pages
 js/main.js          # modal system
 js/modal-data.js    # content for every modal
 js/explore-map.js   # map pins
