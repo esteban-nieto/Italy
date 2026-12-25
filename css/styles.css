@@ -56,9 +56,11 @@ html {
   scroll-behavior: smooth;
 }
 
-/* Custom pizza cursor — handled by JS, hide native cursor everywhere */
-html, body, html *, body * {
-  cursor: none !important;
+/* Custom pizza cursor — handled by JS, only with a real mouse */
+@media (hover: hover) and (pointer: fine) {
+  html, body, html *, body * {
+    cursor: none !important;
+  }
 }
 
 body {

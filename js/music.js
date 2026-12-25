@@ -48,6 +48,7 @@ function toggleMusic() {
 /* Called automatically by the YouTube IFrame API once loaded */
 function onYouTubeIframeAPIReady() {
   ytPlayer = new YT.Player('yt-player', {
+    host: 'https://www.youtube-nocookie.com',
     height: '1',
     width: '1',
     videoId: 'uNGZAMx3w-c',
@@ -92,9 +93,11 @@ function onYouTubeIframeAPIReady() {
 
 /* Toggle play / pause with G key */
 document.addEventListener('keydown', function (e) {
-  if (e.key === 'g' || e.key === 'G') {
-    toggleMusic();
-  }
+  if (e.key !== 'g' && e.key !== 'G') return;
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  var t = e.target;
+  if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+  toggleMusic();
 });
 
 /* Double-tap gesture handler for mobile phones */

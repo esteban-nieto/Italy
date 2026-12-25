@@ -8,7 +8,7 @@
   function openModal(id) {
     var d = (window.MODAL_DATA || {})[id];
     if (!d) return;
-    lastFocus = document.activeElement;
+    if (overlay.hidden) lastFocus = document.activeElement;
 
     var accent = document.getElementById("modalAccent");
     if (accent) accent.style.background = d.accentColor || "#C46A3F";
@@ -63,7 +63,15 @@
     if (e.target === overlay) closeModal();
   });
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && !overlay.hidden) closeModal();
+    if (overlay.hidden) return;
+    if (e.key === "Escape") { closeModal(); return; }
+    if (e.key !== "Tab") return;
+    var focusables = overlay.querySelectorAll("button, a[href], [tabindex]:not([tabindex='-1'])");
+    if (!focusables.length) return;
+    var first = focusables[0];
+    var last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   });
 
   /* ---------- CHATBOT LEO WIDGET ---------- */
@@ -95,14 +103,26 @@
     return b;
   }
 
+  function normalize(text) {
+    return " " + text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9]+/g, " ").trim() + " ";
+  }
+
+  // Short keywords must be whole words so "hi" does not match "history";
+  // longer ones may match the start of a word ("wine" in "wines").
+  function mentions(text, keyword) {
+    var k = normalize(keyword);
+    return text.indexOf(keyword.length <= 3 ? k : k.slice(0, -1)) !== -1;
+  }
+
   function answerFor(q) {
     var data = window.CHATBOT_DATA || { faq: [], fallback: "I am painting another Renaissance answer! Ask me about landmarks or Italian pizza!" };
-    var low = q.toLowerCase();
+    var low = normalize(q);
     var best = null, bestScore = 0;
     (data.faq || []).forEach(function (entry) {
       var score = 0;
       (entry.keywords || []).forEach(function (k) {
-        if (low.indexOf(k.toLowerCase()) !== -1) score += k.length;
+        if (mentions(low, k)) score += k.length;
       });
       if (score > bestScore) {
         bestScore = score;
