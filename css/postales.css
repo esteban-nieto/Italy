@@ -427,4 +427,54 @@ body::before {
   .footer-banner::after { right: -30px; top: 30px; translate: 0; width: 140px; }
 }
 
+/* ---------- Lectura y toque ---------- */
+
+/* Renglones del reverso alineados con el texto: cada línea cae justo debajo de la escritura */
+.modal-body {
+  padding-top: 1.75rem;
+  background-image: repeating-linear-gradient(180deg, transparent 0 calc(1.75rem - 1px), rgba(20, 54, 90, 0.08) calc(1.75rem - 1px) 1.75rem);
+}
+.modal-body h3 { line-height: 3.5rem; margin-bottom: 0; }
+.modal-loc { line-height: 1.75rem; margin-bottom: 1.75rem; }
+.modal-body p { line-height: 1.75rem; margin-bottom: 1.75rem; }
+.modal-body p:empty { display: none; }
+.modal-close { width: 44px; height: 44px; line-height: 42px; }
+
+.section-landmarks::before,
+.section-explore-center::before,
+.section-gastronomy::before,
+.section-culture::before,
+.section-landscapes::before { font-size: 12px; padding: 4px 12px; }
+
+.chat-messages { padding-top: 1.2rem; }
+.bubble { font-size: 15px; }
+.chat-header button {
+  width: 44px; height: 44px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  margin-right: -0.4rem;
+}
+.chat-header button:hover { background: rgba(255, 255, 255, 0.12); }
+.quick-replies {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 0.8rem;
+  scrollbar-width: thin;
+  padding-bottom: 0.6rem;
+}
+.quick-replies button { flex: none; min-height: 36px; font-size: 14px; scroll-snap-align: start; white-space: nowrap; }
+.quick-replies button:focus-visible, .chat-header button:focus-visible { outline: 3px solid var(--oro); outline-offset: 2px; }
+.chat-input input:focus-visible { outline: 3px solid rgba(196, 106, 63, 0.35); outline-offset: 2px; }
+
+@media (pointer: coarse) {
+  .quick-replies button { min-height: 44px; padding: 8px 14px; }
+  .map-pin-badge { padding: 0.45rem 0.8rem; }
+}
+
+@media (max-width: 760px) {
+  .modal-body { padding-top: 1.75rem; }
+  .modal-body h3 { font-size: 2rem; line-height: 3.5rem; }
+}
+
 html, body { overflow-x: clip; }
