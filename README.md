@@ -40,7 +40,6 @@ css/styles.css      # layout, theme and animations
 css/postales.css    # postcard look: stamps, postmarks and travel-journal pages
 js/main.js          # modal system
 js/modal-data.js    # content for every modal
-js/explore-map.js   # map pins
 js/chatbot-data.js  # chatbot answers and keywords
 js/music.js         # background music player
 assets/             # images and SVG icons
